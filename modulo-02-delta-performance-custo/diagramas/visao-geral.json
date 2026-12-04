@@ -1,28 +1,30 @@
 {
-  "titulo": "Módulo 02 · Por que minha tabela ficou lenta e cara? Delta Lake por dentro",
+  "titulo": "Módulo 02 · Por que minha tabela ficou lenta e cara?",
   "linhas": [
     [
-      {"id": "tabela", "texto": "Tabela Delta\n(arquivos Parquet)", "cor": "azul"},
-      {"id": "log", "texto": "_delta_log\nhistórico de versões", "cor": "azul"},
-      {"id": "time", "texto": "Time Travel\nRESTORE · VACUUM", "cor": "azul"}
+      {"id": "ruim", "texto": "Pipeline ruim\nmilhares de\narquivos pequenos", "cor": "vermelho"},
+      {"id": "log", "texto": "Aula 1 · Por dentro\nParquet + _delta_log", "cor": "azul"},
+      {"id": "profile", "texto": "Query Profile\ndiagnóstico do antes", "cor": "amarelo"}
     ],
     [
-      {"id": "lenta", "texto": "Pipeline lento\n(arquivos pequenos)", "cor": "vermelho"},
-      {"id": "profile", "texto": "Query Profile\ndiagnóstico", "cor": "amarelo"},
-      {"id": "otimiza", "texto": "OPTIMIZE ·\nLiquid Clustering", "cor": "verde"}
+      {"id": "otimiza", "texto": "Aula 2 · Arrumar\nOPTIMIZE ·\nLiquid Clustering", "cor": "verde"},
+      {"id": "vacuum", "texto": "VACUUM\nretenção e espaço", "cor": "verde"},
+      {"id": "mede", "texto": "Medir de novo\nantes × depois", "cor": "amarelo"}
     ],
     [
-      {"id": "cdf", "texto": "Change Data Feed\nsó o que mudou", "cor": "roxo"},
-      {"id": "custo", "texto": "System tables\nquanto custou?", "cor": "laranja"},
-      {"id": "alerta", "texto": "Alertas + runbook\nquando falhar", "cor": "laranja"}
+      {"id": "custo", "texto": "Aula 3 · Custo\nsystem tables", "cor": "laranja"},
+      {"id": "alerta", "texto": "Alertas\nfalha e atraso", "cor": "laranja"},
+      {"id": "relatorio", "texto": "Relatório +\nrunbook\n(portfólio)", "cor": "roxo"}
     ]
   ],
   "setas": [
-    ["tabela", "log", "toda escrita"],
-    ["log", "time"],
-    ["lenta", "profile", "medir"],
+    ["ruim", "log", "entender"],
+    ["log", "profile", "medir"],
     ["profile", "otimiza", "corrigir"],
-    ["cdf", "custo"],
-    ["custo", "alerta"]
+    ["otimiza", "vacuum"],
+    ["vacuum", "mede"],
+    ["mede", "custo", "quanto custa?"],
+    ["custo", "alerta"],
+    ["alerta", "relatorio"]
   ]
 }
