@@ -2,29 +2,123 @@
   "titulo": "Módulo 02 · Por que minha tabela ficou lenta e cara?",
   "linhas": [
     [
-      {"id": "ruim", "texto": "Pipeline ruim\nmilhares de\narquivos pequenos", "cor": "vermelho"},
-      {"id": "log", "texto": "Aula 1 · Por dentro\nParquet + _delta_log", "cor": "azul"},
-      {"id": "profile", "texto": "Query Profile\ndiagnóstico do antes", "cor": "amarelo"}
+      {
+        "id": "ruim",
+        "texto": "Pipeline ruim\nmilhares de\narquivos pequenos",
+        "cor": "vermelho"
+      },
+      {
+        "id": "log",
+        "texto": "Aula 1 · Por dentro\nParquet + _delta_log",
+        "cor": "azul"
+      },
+      {
+        "id": "profile",
+        "texto": "Query Profile\ndiagnóstico do antes",
+        "cor": "amarelo"
+      }
     ],
     [
-      {"id": "otimiza", "texto": "Aula 2 · Arrumar\nOPTIMIZE ·\nLiquid Clustering", "cor": "verde"},
-      {"id": "vacuum", "texto": "VACUUM\nretenção e espaço", "cor": "verde"},
-      {"id": "mede", "texto": "Medir de novo\nantes × depois", "cor": "amarelo"}
+      {
+        "id": "otimiza",
+        "texto": "Aula 2 · Arrumar\nOPTIMIZE ·\nLiquid Clustering",
+        "cor": "verde"
+      },
+      {
+        "id": "vacuum",
+        "texto": "VACUUM\nretenção e espaço",
+        "cor": "verde"
+      },
+      {
+        "id": "mede",
+        "texto": "Medir de novo\nantes × depois",
+        "cor": "amarelo"
+      }
     ],
     [
-      {"id": "custo", "texto": "Aula 3 · Custo\nsystem tables", "cor": "laranja"},
-      {"id": "alerta", "texto": "Alertas\nfalha e atraso", "cor": "laranja"},
-      {"id": "relatorio", "texto": "Relatório +\nrunbook\n(portfólio)", "cor": "roxo"}
+      {
+        "id": "custo",
+        "texto": "Aula 3 · Custo\nsystem tables",
+        "cor": "laranja"
+      },
+      {
+        "id": "alerta",
+        "texto": "Alerta de atraso\nquebra silenciosa",
+        "cor": "laranja"
+      },
+      {
+        "id": "runbook",
+        "texto": "Runbook\nquem faz o quê",
+        "cor": "laranja"
+      }
+    ],
+    [
+      {
+        "id": "job",
+        "texto": "Aula 4 · Job\ningestão → gold\nagendado",
+        "cor": "roxo"
+      },
+      {
+        "id": "portao",
+        "texto": "Portão de qualidade\nretentativas\nalertas",
+        "cor": "roxo"
+      },
+      {
+        "id": "case",
+        "texto": "Case completo\nno GitHub\n(portfólio)",
+        "cor": "roxo"
+      }
     ]
   ],
   "setas": [
-    ["ruim", "log", "entender"],
-    ["log", "profile", "medir"],
-    ["profile", "otimiza", "corrigir"],
-    ["otimiza", "vacuum"],
-    ["vacuum", "mede"],
-    ["mede", "custo", "quanto custa?"],
-    ["custo", "alerta"],
-    ["alerta", "relatorio"]
+    [
+      "ruim",
+      "log",
+      "entender"
+    ],
+    [
+      "log",
+      "profile",
+      "medir"
+    ],
+    [
+      "profile",
+      "otimiza",
+      "corrigir"
+    ],
+    [
+      "otimiza",
+      "vacuum"
+    ],
+    [
+      "vacuum",
+      "mede"
+    ],
+    [
+      "mede",
+      "custo",
+      "quanto custa?"
+    ],
+    [
+      "custo",
+      "alerta"
+    ],
+    [
+      "alerta",
+      "runbook"
+    ],
+    [
+      "runbook",
+      "job",
+      "juntar tudo"
+    ],
+    [
+      "job",
+      "portao"
+    ],
+    [
+      "portao",
+      "case"
+    ]
   ]
 }
