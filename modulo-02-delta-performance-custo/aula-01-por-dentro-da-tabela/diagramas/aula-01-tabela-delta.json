@@ -1,0 +1,23 @@
+{
+  "titulo": "Uma tabela Delta = caixa de arquivos + diário de bordo",
+  "linhas": [
+    [
+      {"id": "escrita", "texto": "Escrita\nINSERT · UPDATE ·\nMERGE · OPTIMIZE", "cor": "cinza"},
+      {"id": "log", "texto": "_delta_log\nversão 0, 1, 2...\nentrou / saiu", "cor": "azul"},
+      {"id": "stats", "texto": "Para cada arquivo:\nmenor e maior data\n(estatísticas)", "cor": "amarelo"}
+    ],
+    [
+      {"id": "parquet", "texto": "Arquivos Parquet\nnunca editados,\nsó adicionados", "cor": "verde"},
+      {"id": "leitura", "texto": "Consulta\n1º lê o diário\n2º abre só o necessário", "cor": "roxo"},
+      {"id": "pula", "texto": "Data skipping\npula arquivos que\nnão podem ter o dado", "cor": "verde"}
+    ]
+  ],
+  "setas": [
+    ["escrita", "log", "vira versão"],
+    ["log", "stats", "guarda"],
+    ["escrita", "parquet", "arquivos novos"],
+    ["parquet", "leitura"],
+    ["stats", "pula"],
+    ["leitura", "pula"]
+  ]
+}

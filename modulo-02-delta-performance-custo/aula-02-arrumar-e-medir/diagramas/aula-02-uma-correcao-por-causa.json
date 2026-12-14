@@ -1,0 +1,22 @@
+{
+  "titulo": "Uma correção para cada causa",
+  "linhas": [
+    [
+      {"id": "ruim", "texto": "Antes\n4.000 arquivos pequenos\ndatas espalhadas", "cor": "vermelho"},
+      {"id": "opt", "texto": "OPTIMIZE\n~46 arquivos grandes\ndatas ainda espalhadas", "cor": "amarelo"},
+      {"id": "liq", "texto": "Liquid Clustering\n~64 arquivos\ndatas agrupadas", "cor": "verde"}
+    ],
+    [
+      {"id": "m1", "texto": "lê 4.000 · pula 0\n2,2 GB", "cor": "vermelho", "forma": "ellipse"},
+      {"id": "m2", "texto": "lê ~46 · pula 0\n1,6 GB", "cor": "amarelo", "forma": "ellipse"},
+      {"id": "m3", "texto": "lê ~5 · pula ~59\n75 MB", "cor": "verde", "forma": "ellipse"}
+    ]
+  ],
+  "setas": [
+    ["ruim", "opt", "juntar"],
+    ["opt", "liq", "agrupar por data"],
+    ["ruim", "m1"],
+    ["opt", "m2"],
+    ["liq", "m3"]
+  ]
+}

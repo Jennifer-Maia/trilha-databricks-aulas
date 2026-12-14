@@ -1,0 +1,21 @@
+{
+  "titulo": "Consulta: última semana (a partir de 23/11)",
+  "linhas": [
+    [
+      {"id": "esp", "texto": "Datas ESPALHADAS\nnenhum arquivo\npode ser pulado", "cor": "vermelho", "forma": "ellipse"},
+      {"id": "e1", "texto": "Arquivo 1\n01/09 → 28/11\nlido", "cor": "vermelho"},
+      {"id": "e2", "texto": "Arquivo 2\n01/09 → 28/11\nlido", "cor": "vermelho"}
+    ],
+    [
+      {"id": "agr", "texto": "Datas AGRUPADAS\na etiqueta diz\nonde está a semana", "cor": "verde", "forma": "ellipse"},
+      {"id": "g1", "texto": "Arquivo A\n01/09 → 30/09\npulado", "cor": "cinza"},
+      {"id": "g2", "texto": "Arquivo C\n20/11 → 28/11\nlido", "cor": "verde"}
+    ]
+  ],
+  "setas": [
+    ["esp", "e1"],
+    ["e1", "e2"],
+    ["agr", "g1"],
+    ["g1", "g2"]
+  ]
+}

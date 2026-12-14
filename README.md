@@ -10,7 +10,7 @@ Tudo roda na **Databricks Free Edition** (custo R$ 0) e usa uma loja online fict
 | Quando | O quê | Promessa | Certificação que apoia | Status |
 |---|---|---|---|---|
 | **Novembro/2026** | Módulo 01 · **Analytics Engineering com Databricks** | Do pedido do negócio a uma tabela confiável: regra escrita, testes e acesso controlado por perfil | Data Analyst Associate | 🟡 em gravação |
-| **Dezembro/2026** | Módulo 02 · **Por que minha tabela ficou lenta e cara?** | Delta Lake por dentro, performance e custo, com números de antes e depois | Data Engineer Associate | ⚪ em preparação |
+| **Dezembro/2026** | Módulo 02 · **Por que minha tabela ficou lenta e cara?** | Delta Lake por dentro, performance e custo, com números de antes e depois | Data Engineer Associate | 🟡 em gravação |
 | **2027 · 1º trimestre (até abril)** | Trilha **Engenharia de Dados** | Os temas da prova, com projeto de portfólio. Começa onde dezembro termina | Data Engineer Associate | ⚪ planejada |
 | **2027 · na sequência** | Trilha **Machine Learning** | Do treino ao modelo em produção no Databricks | Machine Learning Associate | ⚪ planejada |
 | **2027 · na sequência** | Trilha **IA Generativa** | Agentes e aplicações de IA no Databricks | Generative AI Engineer Associate | ⚪ planejada |
@@ -30,7 +30,7 @@ As questões são autorais, baseadas no guia oficial de cada prova.
 | Módulo | O que já saiu |
 |---|---|
 | [01 · Analytics Engineering com Databricks](modulo-01-analytics-engineering/) | [Aula 1 · O pedido virou regra](modulo-01-analytics-engineering/aula-01-o-pedido-virou-regra/) · [Aula 2 · Ingerindo uma API de verdade](modulo-01-analytics-engineering/aula-02-ingerindo-uma-api/) · [Aula 3 · Transformação com regra rastreável](modulo-01-analytics-engineering/aula-03-transformacao-rastreavel/) · [Aula 4 · Testes que provam a regra](modulo-01-analytics-engineering/aula-04-testes-que-provam/) · [Aula 5 · Governança que protege de verdade](modulo-01-analytics-engineering/aula-05-governanca-que-protege/) · [Aula 6 · Validar o consumo e publicar](modulo-01-analytics-engineering/aula-06-validar-e-publicar/) |
-| [02 · Por que minha tabela ficou lenta e cara?](modulo-02-delta-performance-custo/) | Ementa prevista. As aulas entram em dezembro |
+| [02 · Por que minha tabela ficou lenta e cara?](modulo-02-delta-performance-custo/) | [Abertura · O painel ficou lento e caro](modulo-02-delta-performance-custo/aula-00-abertura/) · [Aula 1 · Por dentro da tabela](modulo-02-delta-performance-custo/aula-01-por-dentro-da-tabela/) · [Aula 2 · Arrumar e medir](modulo-02-delta-performance-custo/aula-02-arrumar-e-medir/) |
 
 As aulas são publicadas aos poucos, conforme forem gravadas. Dê **Watch** ou **Star** no repositório para acompanhar.
 

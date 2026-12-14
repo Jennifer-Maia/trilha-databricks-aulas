@@ -1,0 +1,402 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Módulo 02 · Abertura</title>
+<script>
+try { var t = localStorage.getItem('jd2-theme'); if (t === 'light' || t === 'dark') document.documentElement.setAttribute('data-theme', t); } catch (e) {}
+</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@600;800;900&family=Space+Grotesk:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600&display=swap">
+<style>
+/* Visual de dezembro: papel claro pontilhado, caixas pretas, título pesado e marca-texto azul-ciano (#12D4FF, destaque da Jornada).
+   O azul da Jornada continua nos números, rótulos e na barra de progresso. Tema escuro = azul-marinho da Jornada.
+   Teclas: → / espaço / clique avançam, ← volta, F tela cheia, T tema, H esconde a barra. data-step="n" aparece no passo n. */
+:root {
+  --bg: #F1EFE7; --dot: rgba(11,31,63,.17); --ink: #0B1F3F; --muted: #4A6283;
+  --card: #FFFFFF; --line: #0B1F3F; --soft-line: rgba(11,31,63,.16);
+  --box: #071A3D; --box-ink: #F6F5EF; --realce: #12D4FF; --realce-texto: #12D4FF; --mark-cut: 56%;
+  --blue: #005ADF; --blue-soft: rgba(0,90,223,.09);
+  --warn: #C2410C; --warn-soft: rgba(194,65,12,.09); --ok: #2B8A3E; --ok-soft: rgba(43,138,62,.10);
+  --dbx: #E8331C; --shadow: 5px 5px 0 var(--ink);
+  --f-display: "Archivo", "Arial Black", sans-serif;
+  --f-sans: "Space Grotesk", "Segoe UI", system-ui, sans-serif;
+  --f-mono: "JetBrains Mono", Consolas, monospace;
+  --ease: cubic-bezier(.2,.7,.2,1);
+  color-scheme: light;
+}
+:root[data-theme="dark"] {
+  --bg: #071A3D; --dot: rgba(207,239,255,.13); --ink: #F2F8FF; --muted: #9DBBDD;
+  --card: #0B2C5E; --line: #9DBBDD; --soft-line: rgba(207,239,255,.18);
+  --box: #F1EFE7; --box-ink: #071A3D; --realce: #12D4FF; --realce-texto: #005ADF; --mark-cut: 80%;
+  --blue: #12D4FF; --blue-soft: rgba(18,212,255,.12);
+  --warn: #FFA94D; --warn-soft: rgba(255,169,77,.12); --ok: #69DB7C; --ok-soft: rgba(105,219,124,.12);
+  --dbx: #FF5F46; --shadow: 5px 5px 0 rgba(0,0,0,.45);
+  color-scheme: dark;
+}
+*, *::before, *::after { box-sizing: border-box; }
+html, body { height: 100%; }
+body {
+  margin: 0; color: var(--ink); font-family: var(--f-sans);
+  font-size: clamp(16px, 1.45vw, 24px); line-height: 1.45; overflow: hidden;
+  background: radial-gradient(var(--dot) 1.3px, transparent 1.6px) 0 0 / 24px 24px, var(--bg);
+  transition: background-color .3s, color .3s;
+}
+h1, h2, h3 { margin: 0; text-wrap: balance; }
+p { margin: 0; text-wrap: pretty; }
+img { display: block; }
+
+/* ---------- Palco ---------- */
+.slide {
+  position: fixed; inset: 0; display: grid; align-content: center; justify-items: start;
+  padding: 5vh max(16px, 6vw) 9vh; gap: 2.4vh; overflow-y: auto;
+  opacity: 0; visibility: hidden; transform: translateX(40px);
+  transition: opacity .5s var(--ease), transform .5s var(--ease), visibility 0s .5s;
+}
+.slide.active { opacity: 1; visibility: visible; transform: none; transition: opacity .5s var(--ease), transform .5s var(--ease); }
+.slide.past { transform: translateX(-40px); }
+.slide > * { max-width: 1280px; width: 100%; }
+.center { justify-items: center; text-align: center; }
+.center > * { justify-self: center; }
+
+.tag { display: inline-block; width: auto !important; background: var(--box); color: var(--box-ink); font-family: var(--f-display); font-weight: 800;
+  font-size: .78em; letter-spacing: .07em; text-transform: uppercase; padding: .4em .9em; border-radius: 3px; }
+.kicker { font-family: var(--f-mono); font-size: .72em; font-weight: 600; letter-spacing: .12em; text-transform: uppercase; color: var(--blue); }
+.title-xl { font-family: var(--f-display); font-weight: 900; font-size: clamp(40px, 6.6vw, 112px); line-height: .96; letter-spacing: -.035em; }
+.title-l { font-family: var(--f-display); font-weight: 900; font-size: clamp(30px, 3.8vw, 64px); line-height: 1.02; letter-spacing: -.03em; }
+.mark { background: linear-gradient(transparent var(--mark-cut), var(--realce) var(--mark-cut)) no-repeat; padding: 0 .08em; box-decoration-break: clone; -webkit-box-decoration-break: clone; }
+.lead { font-size: 1.15em; color: var(--muted); max-width: 48ch; }
+.muted { color: var(--muted); }
+.blue { color: var(--blue); }
+.mono { font-family: var(--f-mono); }
+.dbx { color: var(--dbx); font-weight: 700; }
+code { font-family: var(--f-mono); font-size: .82em; background: var(--blue-soft); padding: .05em .35em; border-radius: 4px; }
+
+/* ---------- Peças do pôster ---------- */
+.tiles { display: flex; gap: .7em; flex-wrap: wrap; width: auto !important; }
+.tile { width: 2.9em; height: 2.9em; background: #fff; border: 1.5px solid var(--line); border-radius: 4px; display: grid; place-items: center; padding: .35em; }
+.tile img { max-width: 100%; max-height: 100%; object-fit: contain; }
+.tile.wide img { transform: scale(1.7); }
+.datebox { display: inline-flex; width: auto !important; align-items: center; gap: .6em; background: var(--box); color: var(--box-ink); font-family: var(--f-display); font-weight: 800; font-size: 1em; padding: .55em 1.1em; border-radius: 3px; }
+.datebox::before { content: ""; width: .55em; height: .55em; border-radius: 50%; background: var(--realce); }
+
+.card { background: var(--card); border: 1.5px solid var(--line); border-radius: 8px; padding: 1em 1.2em; display: grid; gap: .45em; align-content: start; box-shadow: var(--shadow); min-width: 0; }
+.card h3 { font-family: var(--f-display); font-weight: 800; font-size: 1.05em; letter-spacing: -.01em; }
+.card p { font-size: .92em; }
+.label { font-family: var(--f-mono); font-size: .62em; font-weight: 600; letter-spacing: .12em; text-transform: uppercase; color: var(--muted); }
+.grid { display: grid; gap: 1.4vw; }
+.g2 { grid-template-columns: repeat(2, minmax(0,1fr)); }
+.g3 { grid-template-columns: repeat(3, minmax(0,1fr)); }
+.g4 { grid-template-columns: repeat(4, minmax(0,1fr)); }
+.big { font-family: var(--f-display); font-weight: 900; letter-spacing: -.03em; line-height: 1; font-size: clamp(34px, 4.6vw, 80px); color: var(--blue); }
+.big.warn { color: var(--warn); }
+.ico { width: 2.4em; height: 2.4em; border-radius: 6px; background: var(--box); color: var(--realce-texto); display: grid; place-items: center; }
+.ico svg { width: 60%; height: 60%; }
+.row { display: flex; gap: .9em; align-items: center; }
+.mascote { width: 5.2em; height: auto; }
+
+/* ---------- Passos ---------- */
+[data-step] { opacity: 0; transform: translateY(14px); transition: opacity .45s var(--ease), transform .45s var(--ease); }
+[data-step].on { opacity: 1; transform: none; }
+
+/* ---------- Linha do tempo do crescimento ---------- */
+.growth { display: grid; grid-template-columns: repeat(4, minmax(0,1fr)); gap: 1.2vw; position: relative; }
+.growth .card { gap: .3em; }
+.growth .when { font-family: var(--f-mono); font-size: .66em; font-weight: 600; letter-spacing: .1em; text-transform: uppercase; color: var(--blue); }
+.versus { display: flex; align-items: baseline; gap: 1.2em; flex-wrap: wrap; }
+.versus .arrow { font-family: var(--f-display); font-size: 2em; color: var(--muted); }
+
+/* ---------- Chamado ---------- */
+.ticket { background: var(--card); border: 1.5px solid var(--line); border-radius: 8px; box-shadow: var(--shadow); padding: 1.2em 1.5em; display: grid; gap: .8em; max-width: 1100px; }
+.ticket header { display: flex; flex-wrap: wrap; gap: .5em 1.2em; align-items: baseline; font-family: var(--f-mono); font-size: .68em; color: var(--muted); }
+.ticket header b { color: var(--ink); font-size: 1.15em; }
+.ticket .msg { font-size: 1.12em; line-height: 1.6; padding-left: .9em; border-left: 3px solid var(--soft-line); }
+.hl { transition: background-size .6s var(--ease); background: linear-gradient(transparent var(--mark-cut), var(--realce) var(--mark-cut)) no-repeat 0 0 / 0% 100%; }
+.hl.on { background-size: 100% 100%; font-weight: 700; }
+
+/* ---------- Perguntas ---------- */
+.qmap { display: grid; gap: .8em; }
+.qrow { display: grid; grid-template-columns: minmax(0,1fr) 2.2em minmax(0,1.25fr) 7.5em; gap: 1em; align-items: center; }
+.qrow .from { font-style: italic; color: var(--muted); }
+.qrow .to { font-family: var(--f-display); font-weight: 800; font-size: 1.1em; letter-spacing: -.01em; }
+.qrow .arr { font-family: var(--f-display); font-weight: 900; color: var(--blue); text-align: center; }
+.qrow .aula { justify-self: start; font-family: var(--f-mono); font-size: .68em; font-weight: 600; background: var(--box); color: var(--box-ink); padding: .25em .7em; border-radius: 3px; }
+
+/* ---------- Ambiente ---------- */
+.pipe { display: grid; grid-template-columns: minmax(0,1fr) auto minmax(0,1.3fr) auto minmax(0,1fr); gap: 1vw; align-items: center; }
+.pipe .arr { font-family: var(--f-display); font-weight: 900; font-size: 1.8em; color: var(--blue); }
+.src { display: grid; gap: .5em; }
+.src .card { padding: .55em .9em; box-shadow: 3px 3px 0 var(--ink); }
+.bad { border-color: var(--warn); box-shadow: 5px 5px 0 var(--warn); }
+.facts { list-style: none; padding: 0; margin: 0; display: grid; gap: .3em; font-size: .9em; }
+.facts li { display: flex; justify-content: space-between; gap: 1em; border-bottom: 1px dashed var(--soft-line); padding-bottom: .2em; }
+.facts b { font-family: var(--f-mono); font-size: .9em; color: var(--warn); white-space: nowrap; }
+
+pre { margin: 0; font-family: var(--f-mono); font-size: .78em; line-height: 1.55; background: var(--box); color: var(--box-ink); padding: 1em 1.3em; border-radius: 6px; overflow-x: auto; box-shadow: var(--shadow); }
+pre .k { color: var(--realce-texto); font-weight: 600; }
+:root[data-theme="dark"] pre .k { color: var(--blue); }
+
+/* ---------- Mapa do módulo ---------- */
+.flow { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: repeat(4, minmax(0,1fr)); gap: 1.2vw; counter-reset: a; }
+.flow li { counter-increment: a; }
+.flow li .label::before { content: "Aula " counter(a) " · "; }
+.flow li.final { background: var(--realce); border-color: var(--ink); color: #0B1F3F; }
+.flow li.final .label { color: #0B1F3F; }
+
+.checklist { list-style: none; margin: 0; padding: 0; display: grid; gap: .7em; counter-reset: c; }
+.checklist li { counter-increment: c; display: grid; grid-template-columns: 2em 1fr; gap: .7em; align-items: baseline; font-size: 1.05em; }
+.checklist li::before { content: counter(c); font-family: var(--f-display); font-weight: 900; font-size: 1.2em; background: var(--realce); color: #0B1F3F; text-align: center; border-radius: 3px; }
+
+/* ---------- Interface ---------- */
+.hud { position: fixed; left: 0; right: 0; bottom: 0; display: flex; justify-content: space-between; align-items: center; padding: 10px max(16px, 2vw); font-family: var(--f-mono); font-size: 12px; color: var(--muted); opacity: .55; transition: opacity .2s; z-index: 9; }
+.hud:hover { opacity: 1; }
+.hud button { font: inherit; background: var(--card); color: var(--ink); border: 1px solid var(--soft-line); border-radius: 999px; padding: 5px 12px; cursor: pointer; }
+.hud button:hover, .hud button:focus-visible { border-color: var(--blue); color: var(--blue); outline: none; }
+.hud .group { display: flex; gap: 6px; align-items: center; }
+.bar { position: fixed; left: 0; top: 0; height: 4px; background: var(--blue); width: 0; transition: width .4s var(--ease); z-index: 10; }
+body.clean .hud { display: none; }
+
+@media (max-width: 760px) {
+  body { overflow: auto; }
+  .g2, .g3, .g4, .growth, .flow, .pipe { grid-template-columns: 1fr; }
+  .pipe .arr { transform: rotate(90deg); justify-self: center; }
+  .qrow { grid-template-columns: 1fr; gap: .2em; }
+  .qrow .arr { display: none; }
+}
+@media (prefers-reduced-motion: reduce) { *, *::before, *::after { transition: none !important; } }
+</style>
+</head>
+<body>
+<div class="bar" id="bar"></div>
+
+<!-- 1 · Capa -->
+<section class="slide center" data-title="Capa">
+  <span class="tag">Módulo 02 · Abertura</span>
+  <h1 class="title-xl">Por que minha tabela<br>ficou <span class="mark">lenta e cara?</span></h1>
+  <div class="tiles" aria-label="Ferramentas do módulo">
+    <span class="tile wide"><img src="img/mascote-databricks.png" alt="Databricks"></span>
+    <span class="tile"><img src="img/mascote-genie.png" alt="Genie"></span>
+    <span class="tile"><img src="img/mascote-claude.png" alt="Claude Code"></span>
+  </div>
+  <span class="datebox"><span>Trilha <span class="dbx">Databricks</span> · dezembro</span></span>
+</section>
+
+<!-- 2 · Onde a gente parou -->
+<section class="slide" data-title="Onde paramos">
+  <span class="kicker">Onde o Módulo 01 terminou</span>
+  <h2 class="title-l">O produto de dados <span class="mark">deu certo</span></h2>
+  <div class="grid g4">
+    <div class="card"><span class="label">Contrato</span><h3>Pedido virou regra</h3><p>RN-01 a RN-07, com dono e exemplo.</p></div>
+    <div class="card"><span class="label">Camadas</span><h3>Bronze, silver, gold</h3><p>Cada regra com endereço no código.</p></div>
+    <div class="card"><span class="label">Confiança</span><h3>Testes e governança</h3><p>Cada perfil vê só a sua região.</p></div>
+    <div class="card"><span class="label">Consumo</span><div class="row"><h3>Painel + agente</h3><img src="img/mascote-genie.png" alt="" style="width:2.2em"></div><p>A Marina abre toda segunda.</p></div>
+  </div>
+  <p class="lead">1.500 pedidos · 5.416 eventos · uma carga por dia. Era isso.</p>
+</section>
+
+<!-- 3 · Três meses depois -->
+<section class="slide" data-title="Três meses depois">
+  <span class="kicker">Três meses depois</span>
+  <h2 class="title-l">Produto que dá certo <span class="mark">cresce</span></h2>
+  <div class="growth">
+    <div class="card" data-step="1"><span class="when">Mais fontes</span><h3>App e marketplace</h3><p>Além do site, pedidos chegam de mais dois canais.</p></div>
+    <div class="card" data-step="2"><span class="when">Mais pressa</span><h3>Carga de hora em hora</h3><p>“Quero ver a Black Friday ao vivo.” Cargas pequenas, o dia todo.</p></div>
+    <div class="card" data-step="3"><span class="when">Fora de ordem</span><h3>Eventos atrasados</h3><p>O marketplace manda lotes de dias anteriores, misturados.</p></div>
+    <div class="card" data-step="4"><span class="when">Mais gente</span><h3>Todo mundo consulta</h3><p>Vendas, financeiro, o agente. A mesma tabela, o dia inteiro.</p></div>
+  </div>
+  <div class="versus" data-step="5">
+    <span class="big">5.416</span><span class="arrow">→</span><span class="big warn">200 milhões</span>
+    <span class="muted">eventos de pedido em 3 meses · ~2 milhões por dia</span>
+  </div>
+</section>
+
+<!-- 4 · O chamado -->
+<section class="slide" data-title="O chamado">
+  <span class="kicker">Segunda-feira, depois da Black Friday</span>
+  <div class="ticket">
+    <header><b>Chamado #517</b><span>De: Marina · gerente comercial</span><span>Assunto: painel lento, fatura alta e número parado</span></header>
+    <p class="msg">“O painel de vendas está <span class="hl" data-step="1">lento, e cada dia parece pior</span>. Meu time desistiu de abrir na reunião.”</p>
+    <p class="msg">“A <span class="hl" data-step="2">fatura do Databricks subiu</span>. Quem está gastando?”</p>
+    <p class="msg">“Ontem o <span class="hl" data-step="3">número não mudou o dia inteiro</span> e ninguém percebeu.”</p>
+  </div>
+</section>
+
+<!-- 5 · Três perguntas -->
+<section class="slide" data-title="Três perguntas">
+  <span class="kicker">Reclamação vira pergunta técnica</span>
+  <h2 class="title-l">Três perguntas, <span class="mark">com número</span></h2>
+  <div class="qmap">
+    <div class="qrow"><span class="from">“está lento”</span><span class="arr">→</span><span class="to">Por que lê tanto, e como ler menos?</span><span class="aula">aulas 1 e 2</span></div>
+    <div class="qrow"><span class="from">“a fatura subiu”</span><span class="arr">→</span><span class="to">Quanto custa e quem gasta?</span><span class="aula">aula 3</span></div>
+    <div class="qrow"><span class="from">“ninguém percebeu”</span><span class="arr">→</span><span class="to">Como eu fico sabendo antes dela?</span><span class="aula">aula 3</span></div>
+    <div class="qrow"><span class="from">“nunca mais”</span><span class="arr">→</span><span class="to">Um pipeline que roda e se defende sozinho</span><span class="aula">aula 4</span></div>
+  </div>
+</section>
+
+<!-- 6 · Vida real -->
+<section class="slide" data-title="Vida real">
+  <span class="kicker">Isso é a vida real</span>
+  <h2 class="title-l">A dor quase sempre mora em <span class="mark">poucas tabelas grandes</span></h2>
+  <div class="grid g3">
+    <div class="card"><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></span><h3>Ninguém errou</h3><p>Cada mudança fazia sentido sozinha. O problema apareceu somando.</p></div>
+    <div class="card"><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M4 19V5M4 19h16M8 16v-4M12 16V8M16 16v-6"/></svg></span><h3>Não é chute</h3><p>Medir antes, mexer uma coisa por vez, medir de novo.</p></div>
+    <div class="card"><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M3 7h18M3 12h18M3 17h10"/></svg></span><h3>Uma tabela por vez</h3><p>Empresa grande tem centenas. Você começa pela que dói.</p></div>
+  </div>
+</section>
+
+<!-- 7 · O ambiente do laboratório -->
+<section class="slide" data-title="O laboratório">
+  <span class="kicker">O que o setup monta para você</span>
+  <h2 class="title-l">Uma tabela <span class="mark">ruim de propósito</span></h2>
+  <div class="pipe">
+    <div class="src">
+      <div class="card"><b>site</b></div><div class="card"><b>app</b></div><div class="card"><b>marketplace</b></div>
+    </div>
+    <span class="arr">→</span>
+    <div class="card bad">
+      <span class="label">performance.eventos_pedido_ruim</span>
+      <ul class="facts">
+        <li>linhas <b>200 milhões</b></li>
+        <li>arquivos <b>4.000</b></li>
+        <li>tamanho médio <b>0,65 MB</b></li>
+        <li>proteções automáticas <b>desligadas</b></li>
+      </ul>
+    </div>
+    <span class="arr">→</span>
+    <div class="card"><span class="label">Consumo</span><h3>Painel de vendas por região</h3></div>
+  </div>
+  <p class="muted">Desligamos as proteções do <span class="dbx">Databricks</span> de propósito, para o problema aparecer e você entender o que elas fazem. Sem tempo? Escolha 20 milhões.</p>
+</section>
+
+<!-- 8 · A consulta de referência -->
+<section class="slide" data-title="Consulta de referência">
+  <span class="kicker">A régua do módulo</span>
+  <h2 class="title-l">Uma pergunta, <span class="mark">medida do começo ao fim</span></h2>
+  <div class="grid g2" style="align-items:center">
+<pre><span class="k">SELECT</span> regiao,
+       ROUND(SUM(valor_liquido), 2) <span class="k">AS</span> vendas,
+       COUNT(*) <span class="k">AS</span> eventos
+<span class="k">FROM</span>   performance.eventos_pedido_ruim
+<span class="k">WHERE</span>  event_timestamp &gt;= TIMESTAMP'2026-11-23'
+  <span class="k">AND</span>  status = 'entregue'
+<span class="k">GROUP BY</span> regiao</pre>
+    <div class="grid" style="gap:1em">
+      <div class="card"><span class="label">A pergunta da Marina</span><h3>Vendas por região na semana da Black Friday</h3></div>
+      <div class="card"><span class="label">O que a gente mede</span><p><b>Arquivos lidos</b>, <b>arquivos pulados</b> e <b>MB lidos</b>. O tempo fica por último: ele muda sozinho.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- 9 · Mapa do módulo -->
+<section class="slide" data-title="O caminho">
+  <span class="kicker">O caminho</span>
+  <h2 class="title-l">Construir certo → <span class="mark">operar e evoluir</span></h2>
+  <ol class="flow">
+    <li class="card"><span class="label">por dentro</span><h3>Por que ficou lenta</h3><p>Parquet, <code>_delta_log</code>, estatísticas, Query Profile.</p></li>
+    <li class="card"><span class="label">arrumar</span><h3>Arrumar e medir</h3><p><code>OPTIMIZE</code>, Liquid Clustering, <code>VACUUM</code>.</p></li>
+    <li class="card"><span class="label">vigiar</span><h3>Custo e quebra</h3><p>System tables, alerta de atraso, runbook.</p></li>
+    <li class="card final"><span class="label">projeto final</span><h3>Um pipeline de respeito</h3><p>Job agendado com retentativas, portão de qualidade e alertas.</p></li>
+  </ol>
+</section>
+
+<!-- 10 · O que você leva -->
+<section class="slide" data-title="O que você leva">
+  <span class="kicker">No fim de dezembro</span>
+  <h2 class="title-l">Um case que você <span class="mark">conta com números</span></h2>
+  <div class="grid g2" style="align-items:center">
+    <div class="grid" style="gap:1em">
+      <div class="card"><span class="label">Portfólio</span><h3>Novembro + dezembro numa história só</h3><p>Do pedido vago ao pipeline agendado, publicado no GitHub com a ajuda do Claude Code.</p></div>
+      <div class="card"><span class="label">Certificação</span><h3>Data Engineer Associate</h3><p>Questões no estilo da prova ficam no quiz de cada aula.</p></div>
+    </div>
+    <img class="mascote" src="img/mascote-claude.png" alt="Claude Code" style="width:min(14em,30vw);justify-self:center">
+  </div>
+</section>
+
+<!-- 11 · Antes da aula 1 -->
+<section class="slide" data-title="Antes da aula 1">
+  <span class="kicker">Sua tarefa antes da aula 1</span>
+  <h2 class="title-l">Rode o setup <span class="mark">hoje</span></h2>
+  <div class="grid g2" style="align-items:center">
+    <ol class="checklist">
+      <li><span>Atualize o repositório no seu workspace.</span></li>
+      <li><span>Abra <code>modulo-02-.../setup/01_criar_ambiente</code>.</span></li>
+      <li><span>Widget <code>catalogo</code>: o mesmo do Módulo 01.</span></li>
+      <li><span>Volume: 200 milhões (~3 min) ou 20 milhões.</span></li>
+      <li><span><b>Run all</b> e confira o checkpoint.</span></li>
+    </ol>
+    <div class="card"><span class="label">Não fez o Módulo 01?</span><p>Tudo bem. O setup cria o catálogo e os dados do zero. A história continua igual.</p>
+      <img src="img/mascote-databricks.png" alt="" style="width:7em;margin-top:.4em"></div>
+  </div>
+</section>
+
+<!-- 12 · Fecho -->
+<section class="slide center" data-title="Até a aula 1">
+  <span class="tag">Próxima aula</span>
+  <h2 class="title-xl">Abrir a tabela <span class="mark">por dentro</span></h2>
+  <p class="lead">O que existe, de fato, quando você diz “tabela Delta”.</p>
+</section>
+
+<nav class="hud" aria-label="Controles">
+  <div class="group"><span id="count">1 / 1</span><span id="title"></span></div>
+  <div class="group">
+    <button id="prev" aria-label="Voltar">←</button>
+    <button id="next" aria-label="Avançar">→</button>
+    <button id="theme">Tema (T)</button>
+    <button id="full">Tela cheia (F)</button>
+    <button id="clean">Esconder barra (H)</button>
+  </div>
+</nav>
+
+<script>
+(function () {
+  var root = document.documentElement;
+  var slides = [].slice.call(document.querySelectorAll('.slide'));
+  var cur = 0, step = 0;
+  function steps(s) { var m = 0; s.querySelectorAll('[data-step]').forEach(function (el) { m = Math.max(m, +el.dataset.step); }); return m; }
+  function render() {
+    slides.forEach(function (s, i) { s.classList.toggle('active', i === cur); s.classList.toggle('past', i < cur); });
+    var s = slides[cur];
+    s.querySelectorAll('[data-step]').forEach(function (el) { el.classList.toggle('on', +el.dataset.step <= step); });
+    document.getElementById('count').textContent = (cur + 1) + ' / ' + slides.length;
+    document.getElementById('title').textContent = ' · ' + (s.dataset.title || '');
+    document.getElementById('bar').style.width = ((cur + 1) / slides.length * 100) + '%';
+    try { history.replaceState(null, '', '#' + (cur + 1) + (step ? '.' + step : '')); } catch (e) {}
+  }
+  function next() { if (step < steps(slides[cur])) step++; else if (cur < slides.length - 1) { cur++; step = 0; } render(); }
+  function prev() { if (step > 0) step--; else if (cur > 0) { cur--; step = steps(slides[cur]); } render(); }
+  function toggleTheme() {
+    var dark = root.getAttribute('data-theme') === 'dark';
+    var t = dark ? 'light' : 'dark';
+    root.setAttribute('data-theme', t);
+    try { localStorage.setItem('jd2-theme', t); } catch (e) {}
+  }
+  function toggleFull() {
+    if (!document.fullscreenElement) { if (root.requestFullscreen) root.requestFullscreen(); }
+    else if (document.exitFullscreen) document.exitFullscreen();
+  }
+  document.getElementById('next').addEventListener('click', function (e) { e.stopPropagation(); next(); });
+  document.getElementById('prev').addEventListener('click', function (e) { e.stopPropagation(); prev(); });
+  document.getElementById('theme').addEventListener('click', function (e) { e.stopPropagation(); toggleTheme(); });
+  document.getElementById('full').addEventListener('click', function (e) { e.stopPropagation(); toggleFull(); });
+  document.getElementById('clean').addEventListener('click', function (e) { e.stopPropagation(); document.body.classList.toggle('clean'); });
+  document.addEventListener('keydown', function (e) {
+    if (e.altKey || e.ctrlKey || e.metaKey) return;
+    var k = e.key;
+    if (k === 'ArrowRight' || k === 'ArrowDown' || k === 'PageDown' || k === ' ' || k === 'Enter') { e.preventDefault(); next(); }
+    else if (k === 'ArrowLeft' || k === 'ArrowUp' || k === 'PageUp' || k === 'Backspace') { e.preventDefault(); prev(); }
+    else if (k === 'Home') { cur = 0; step = 0; render(); }
+    else if (k === 'End') { cur = slides.length - 1; step = steps(slides[cur]); render(); }
+    else if (k === 'f' || k === 'F') toggleFull();
+    else if (k === 't' || k === 'T') toggleTheme();
+    else if (k === 'h' || k === 'H') document.body.classList.toggle('clean');
+  });
+  document.addEventListener('click', function (e) { if (e.target.closest('button, a')) return; if (window.innerWidth > 760) next(); });
+  var m = /^#(\d+)(?:\.(\d+))?$/.exec(location.hash);
+  if (m) { cur = Math.min(slides.length - 1, +m[1] - 1); step = m[2] ? +m[2] : 0; }
+  render();
+})();
+</script>
+</body>
+</html>

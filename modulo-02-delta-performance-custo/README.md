@@ -30,9 +30,9 @@ As aulas são publicadas aos poucos, conforme forem gravadas. Cada pasta de aula
 
 | # | Aula | O que você faz | Status |
 |---|---|---|---|
-| 0 | Abertura: o painel ficou lento e caro | Conhece o cenário, o pipeline ruim e o que vai medir | ⚪ em breve |
-| 1 | Por dentro da tabela: por que ela ficou lenta | Entende arquivos Parquet e `_delta_log`, lê o Query Profile e acha a causa da lentidão | ⚪ em breve |
-| 2 | Arrumar e medir | Aplica `OPTIMIZE`, Liquid Clustering e `VACUUM` e prova a melhora com números | ⚪ em breve |
+| 0 | [Abertura: o painel ficou lento e caro](aula-00-abertura/) | Conhece o cenário, o pipeline ruim e o que vai medir | ✅ disponível |
+| 1 | [Por dentro da tabela: por que ela ficou lenta](aula-01-por-dentro-da-tabela/) | Entende arquivos Parquet e `_delta_log`, lê o Query Profile e acha a causa da lentidão | ✅ disponível |
+| 2 | [Arrumar e medir](aula-02-arrumar-e-medir/) | Aplica `OPTIMIZE`, Liquid Clustering e `VACUUM` e prova a melhora com números | ✅ disponível |
 | 3 | Quanto custa e quando quebra | Consulta custo e consultas nas system tables, cria um alerta de atraso e escreve um runbook | ⚪ em breve |
 | 4 | Projeto final: um pipeline de respeito | Monta o pipeline inteiro num job agendado, com dependências, retentativas, portão de qualidade e alertas, e publica o case no portfólio | ⚪ em breve |
 
@@ -83,7 +83,7 @@ A consulta “vendas por região na última semana” lê 100% dos arquivos da t
 
 - **`OPTIMIZE`** junta arquivos pequenos em arquivos maiores. Ele ataca o problema dos arquivos pequenos. Repare: `OPTIMIZE` também é uma escrita. Ele cria uma versão nova, e os arquivos pequenos antigos continuam na pasta, só que marcados no log como “não valem mais”.
 - **Liquid Clustering** (`CLUSTER BY`) organiza os dados pelas colunas que você mais usa em filtros, como a data do pedido. Dados parecidos ficam juntos nos mesmos arquivos, as estatísticas ficam “apertadas” e o data skipping passa a funcionar. Ele ataca o problema do dado espalhado.
-- **Por que não particionar por dia?** Particionar divide a tabela em pastas fixas. Com pouco dado por dia, cada pasta fica com arquivos pequenos, e você volta ao problema da aula 1. Além disso, trocar a partição depois exige reescrever tudo. As chaves do Liquid Clustering podem ser trocadas sem esse custo. Você compara as duas abordagens com o mesmo dado.
+- **Por que não particionar por dia?** Particionar divide a tabela em pastas fixas. Com pouco dado por dia, cada pasta fica com arquivos pequenos, e você volta ao problema da aula 1. Além disso, trocar a partição depois exige reescrever tudo. As chaves do Liquid Clustering podem ser trocadas sem esse custo.
 - **Como escolher as chaves de clustering:** olhe os filtros das consultas que mais rodam. Pouca coluna, e só as que aparecem no `WHERE`.
 - **`VACUUM`** apaga de verdade os arquivos que o log já marcou como “não valem mais” e que passaram do tempo de retenção. Libera espaço e reduz custo de armazenamento. O preço: as versões que dependiam desses arquivos **não podem mais ser recuperadas** pela volta no tempo. Retenção é uma decisão de negócio, não só técnica.
 - **Manutenção automática:** em tabelas gerenciadas pelo Unity Catalog, o Databricks pode rodar essas manutenções sozinho (**Predictive Optimization**). Você vê como conferir se ela está ligada e quando ainda vale rodar na mão.
