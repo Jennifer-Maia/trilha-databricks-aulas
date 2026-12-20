@@ -1,0 +1,22 @@
+{
+  "titulo": "Dois jeitos de quebrar",
+  "linhas": [
+    [
+      {"id": "carga", "texto": "Carga diária\nde pedidos", "cor": "azul"}
+    ],
+    [
+      {"id": "verm", "texto": "Job VERMELHO\no código falhou", "cor": "vermelho"},
+      {"id": "verde", "texto": "Job VERDE\nmas 0 pedidos novos", "cor": "amarelo"}
+    ],
+    [
+      {"id": "notif", "texto": "Notificação de falha\ndo job (aula 4)", "cor": "verde", "forma": "ellipse"},
+      {"id": "alerta", "texto": "Só o alerta de frescor pega:\nmais de 24 h sem dado novo", "cor": "verde", "forma": "ellipse"}
+    ]
+  ],
+  "setas": [
+    ["carga", "verm", "erro"],
+    ["carga", "verde", "fonte vazia"],
+    ["verm", "notif", "avisa"],
+    ["verde", "alerta", "sem alerta, ninguém sabe"]
+  ]
+}

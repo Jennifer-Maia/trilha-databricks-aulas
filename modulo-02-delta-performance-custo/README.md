@@ -33,7 +33,7 @@ As aulas são publicadas aos poucos, conforme forem gravadas. Cada pasta de aula
 | 0 | [Abertura: o painel ficou lento e caro](aula-00-abertura/) | Conhece o cenário, o pipeline ruim e o que vai medir | ✅ disponível |
 | 1 | [Por dentro da tabela: por que ela ficou lenta](aula-01-por-dentro-da-tabela/) | Entende arquivos Parquet e `_delta_log`, lê o Query Profile e acha a causa da lentidão | ✅ disponível |
 | 2 | [Arrumar e medir](aula-02-arrumar-e-medir/) | Aplica `OPTIMIZE`, Liquid Clustering e `VACUUM` e prova a melhora com números | ✅ disponível |
-| 3 | Quanto custa e quando quebra | Consulta custo e consultas nas system tables, cria um alerta de atraso e escreve um runbook | ⚪ em breve |
+| 3 | [Quanto custa e quando quebra](aula-03-quanto-custa-e-quando-quebra/) | Consulta custo e consultas nas system tables, cria um alerta de atraso e escreve um runbook | ✅ disponível |
 | 4 | Projeto final: um pipeline de respeito | Monta o pipeline inteiro num job agendado, com dependências, retentativas, portão de qualidade e alertas, e publica o case no portfólio | ⚪ em breve |
 
 ---

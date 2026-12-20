@@ -1,0 +1,21 @@
+{
+  "titulo": "Quem roda mais não é quem gasta mais",
+  "linhas": [
+    [
+      {"id": "mkt", "texto": "Marketing\n12 consultas\ntabela pequena", "cor": "azul"},
+      {"id": "fin", "texto": "Financeiro\n10 consultas\ntabela pequena", "cor": "azul"},
+      {"id": "log", "texto": "Logística\n10 consultas\ntabela pequena", "cor": "azul"},
+      {"id": "com", "texto": "Comercial (painel)\n8 consultas\ntabela de eventos", "cor": "vermelho"}
+    ],
+    [
+      {"id": "hist", "texto": "system.query.history\nagrupar por query_tags['time']\nsomar read_bytes", "cor": "amarelo"}
+    ],
+    [
+      {"id": "res", "texto": "A vilã é a tabela ruim:\na mesma consulta na tabela\ncorrigida lê uma fração", "cor": "verde", "forma": "ellipse"}
+    ]
+  ],
+  "setas": [
+    ["mkt", "hist"], ["fin", "hist"], ["log", "hist"], ["com", "hist"],
+    ["hist", "res", "bytes, não nº de consultas"]
+  ]
+}

@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 620" width="1200" height="620" font-family="Segoe UI, Helvetica, Arial, sans-serif" role="img" aria-label="Quem roda mais não é quem gasta mais">
+<title>Quem roda mais não é quem gasta mais</title>
+<defs><marker id="ponta" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#343a40"/></marker></defs>
+<rect width="1200" height="620" fill="#ffffff"/>
+<text font-size="22" fill="#1e1e1e" font-weight="700" text-anchor="start" dominant-baseline="middle"><tspan x="40" y="50.0">Quem roda mais não é quem gasta mais</tspan></text>
+<line x1="150" y1="204" x2="150" y2="284" stroke="#343a40" stroke-width="2" marker-end="url(#ponta)"/>
+<line x1="450" y1="204" x2="150" y2="284" stroke="#343a40" stroke-width="2" marker-end="url(#ponta)"/>
+<line x1="750" y1="204" x2="150" y2="284" stroke="#343a40" stroke-width="2" marker-end="url(#ponta)"/>
+<line x1="1050" y1="204" x2="150" y2="284" stroke="#343a40" stroke-width="2" marker-end="url(#ponta)"/>
+<line x1="150" y1="394" x2="150" y2="474" stroke="#343a40" stroke-width="2" marker-end="url(#ponta)"/>
+<rect x="40" y="100" width="220" height="100" rx="14" fill="#d0ebff" stroke="#1971c2" stroke-width="2"/>
+<text font-size="15" fill="#1e1e1e" font-weight="normal" text-anchor="middle" dominant-baseline="middle"><tspan x="150" y="130.5">Marketing</tspan><tspan x="150" y="150.0">12 consultas</tspan><tspan x="150" y="169.5">tabela pequena</tspan></text>
+<rect x="340" y="100" width="220" height="100" rx="14" fill="#d0ebff" stroke="#1971c2" stroke-width="2"/>
+<text font-size="15" fill="#1e1e1e" font-weight="normal" text-anchor="middle" dominant-baseline="middle"><tspan x="450" y="130.5">Financeiro</tspan><tspan x="450" y="150.0">10 consultas</tspan><tspan x="450" y="169.5">tabela pequena</tspan></text>
+<rect x="640" y="100" width="220" height="100" rx="14" fill="#d0ebff" stroke="#1971c2" stroke-width="2"/>
+<text font-size="15" fill="#1e1e1e" font-weight="normal" text-anchor="middle" dominant-baseline="middle"><tspan x="750" y="130.5">Logística</tspan><tspan x="750" y="150.0">10 consultas</tspan><tspan x="750" y="169.5">tabela pequena</tspan></text>
+<rect x="940" y="100" width="220" height="100" rx="14" fill="#ffe3e3" stroke="#e03131" stroke-width="2"/>
+<text font-size="15" fill="#1e1e1e" font-weight="normal" text-anchor="middle" dominant-baseline="middle"><tspan x="1050" y="130.5">Comercial (painel)</tspan><tspan x="1050" y="150.0">8 consultas</tspan><tspan x="1050" y="169.5">tabela de eventos</tspan></text>
+<rect x="40" y="290" width="220" height="100" rx="14" fill="#fff3bf" stroke="#f08c00" stroke-width="2"/>
+<text font-size="14" fill="#1e1e1e" font-weight="normal" text-anchor="middle" dominant-baseline="middle"><tspan x="150" y="321.8">system.query.history</tspan><tspan x="150" y="340.0">agrupar por query_tags[&#x27;time&#x27;]</tspan><tspan x="150" y="358.2">somar read_bytes</tspan></text>
+<ellipse cx="150.0" cy="530.0" rx="110.0" ry="50.0" fill="#d3f9d8" stroke="#2f9e44" stroke-width="2"/>
+<text font-size="14" fill="#1e1e1e" font-weight="normal" text-anchor="middle" dominant-baseline="middle"><tspan x="150" y="511.8">A vilã é a tabela ruim:</tspan><tspan x="150" y="530.0">a mesma consulta na tabela</tspan><tspan x="150" y="548.2">corrigida lê uma fração</tspan></text>
+<rect x="46" y="422" width="207" height="23" rx="4" fill="#ffffff"/>
+<text font-size="13" fill="#495057" font-weight="normal" text-anchor="middle" dominant-baseline="middle"><tspan x="150" y="434.0">bytes, não nº de consultas</tspan></text>
+</svg>

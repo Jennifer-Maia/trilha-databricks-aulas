@@ -37,6 +37,6 @@ window.QUIZ_INDICE = [
   { id: "06", modulo: "01", aula: 6, arquivo: "aula-06.js", titulo: "Aula 6 · Validar o consumo e publicar", perguntas: 10 },
   { id: "m2-01", modulo: "02", aula: 1, arquivo: "m02-aula-01.js", titulo: "Aula 1 · Por dentro da tabela", perguntas: 10 },
   { id: "m2-02", modulo: "02", aula: 2, arquivo: "m02-aula-02.js", titulo: "Aula 2 · Arrumar e medir", perguntas: 10 },
-  { id: "m2-03", modulo: "02", aula: 3, titulo: "Aula 3 · Quanto custa e quando quebra", em_breve: true },
+  { id: "m2-03", modulo: "02", aula: 3, arquivo: "m02-aula-03.js", titulo: "Aula 3 · Quanto custa e quando quebra", perguntas: 12 },
   { id: "m2-04", modulo: "02", aula: 4, titulo: "Aula 4 · Um pipeline de respeito", em_breve: true },
 ];

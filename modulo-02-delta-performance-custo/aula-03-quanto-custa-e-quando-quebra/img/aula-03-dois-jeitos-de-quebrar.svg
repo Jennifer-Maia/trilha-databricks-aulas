@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 620" width="600" height="620" font-family="Segoe UI, Helvetica, Arial, sans-serif" role="img" aria-label="Dois jeitos de quebrar">
+<title>Dois jeitos de quebrar</title>
+<defs><marker id="ponta" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#343a40"/></marker></defs>
+<rect width="600" height="620" fill="#ffffff"/>
+<text font-size="22" fill="#1e1e1e" font-weight="700" text-anchor="start" dominant-baseline="middle"><tspan x="40" y="50.0">Dois jeitos de quebrar</tspan></text>
+<line x1="150" y1="204" x2="150" y2="284" stroke="#343a40" stroke-width="2" marker-end="url(#ponta)"/>
+<line x1="150" y1="204" x2="450" y2="284" stroke="#343a40" stroke-width="2" marker-end="url(#ponta)"/>
+<line x1="150" y1="394" x2="150" y2="474" stroke="#343a40" stroke-width="2" marker-end="url(#ponta)"/>
+<line x1="450" y1="394" x2="450" y2="474" stroke="#343a40" stroke-width="2" marker-end="url(#ponta)"/>
+<rect x="40" y="100" width="220" height="100" rx="14" fill="#d0ebff" stroke="#1971c2" stroke-width="2"/>
+<text font-size="15" fill="#1e1e1e" font-weight="normal" text-anchor="middle" dominant-baseline="middle"><tspan x="150" y="140.2">Carga diária</tspan><tspan x="150" y="159.8">de pedidos</tspan></text>
+<rect x="40" y="290" width="220" height="100" rx="14" fill="#ffe3e3" stroke="#e03131" stroke-width="2"/>
+<text font-size="15" fill="#1e1e1e" font-weight="normal" text-anchor="middle" dominant-baseline="middle"><tspan x="150" y="330.2">Job VERMELHO</tspan><tspan x="150" y="349.8">o código falhou</tspan></text>
+<rect x="340" y="290" width="220" height="100" rx="14" fill="#fff3bf" stroke="#f08c00" stroke-width="2"/>
+<text font-size="15" fill="#1e1e1e" font-weight="normal" text-anchor="middle" dominant-baseline="middle"><tspan x="450" y="330.2">Job VERDE</tspan><tspan x="450" y="349.8">mas 0 pedidos novos</tspan></text>
+<ellipse cx="150.0" cy="530.0" rx="110.0" ry="50.0" fill="#d3f9d8" stroke="#2f9e44" stroke-width="2"/>
+<text font-size="15" fill="#1e1e1e" font-weight="normal" text-anchor="middle" dominant-baseline="middle"><tspan x="150" y="520.2">Notificação de falha</tspan><tspan x="150" y="539.8">do job (aula 4)</tspan></text>
+<ellipse cx="450.0" cy="530.0" rx="110.0" ry="50.0" fill="#d3f9d8" stroke="#2f9e44" stroke-width="2"/>
+<text font-size="14" fill="#1e1e1e" font-weight="normal" text-anchor="middle" dominant-baseline="middle"><tspan x="450" y="520.9">Só o alerta de frescor pega:</tspan><tspan x="450" y="539.1">mais de 24 h sem dado novo</tspan></text>
+<rect x="129" y="232" width="42" height="23" rx="4" fill="#ffffff"/>
+<text font-size="13" fill="#495057" font-weight="normal" text-anchor="middle" dominant-baseline="middle"><tspan x="150" y="244.0">erro</tspan></text>
+<rect x="253" y="232" width="94" height="23" rx="4" fill="#ffffff"/>
+<text font-size="13" fill="#495057" font-weight="normal" text-anchor="middle" dominant-baseline="middle"><tspan x="300" y="244.0">fonte vazia</tspan></text>
+<rect x="125" y="422" width="50" height="23" rx="4" fill="#ffffff"/>
+<text font-size="13" fill="#495057" font-weight="normal" text-anchor="middle" dominant-baseline="middle"><tspan x="150" y="434.0">avisa</tspan></text>
+<rect x="354" y="422" width="192" height="23" rx="4" fill="#ffffff"/>
+<text font-size="13" fill="#495057" font-weight="normal" text-anchor="middle" dominant-baseline="middle"><tspan x="450" y="434.0">sem alerta, ninguém sabe</tspan></text>
+</svg>
