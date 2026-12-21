@@ -1,6 +1,6 @@
 # Módulo 02 · Por que minha tabela ficou lenta e cara?
 
-> Dezembro/2026 · 4 aulas + abertura · apoia a certificação **Data Engineer Associate** · **em preparação**
+> Dezembro/2026 · 4 aulas + abertura · apoia a certificação **Data Engineer Associate** · **completo**
 
 **Promessa:** entender o que acontece por dentro de uma tabela Delta para diagnosticar lentidão com números, corrigir do jeito certo, saber quanto o pipeline custa e descobrir quando ele quebrou antes de a gerente descobrir. No fim, você monta um pipeline completo, que roda sozinho todo dia, e publica o case no seu portfólio.
 
@@ -26,7 +26,7 @@ Versão editável: [`diagramas/visao-geral.excalidraw`](diagramas/visao-geral.ex
 
 ## Aulas
 
-As aulas são publicadas aos poucos, conforme forem gravadas. Cada pasta de aula terá o próprio README com o passo a passo, o exercício, a solução e o quiz.
+Cada pasta de aula tem o próprio README com o passo a passo, o exercício, a solução e o link do quiz.
 
 | # | Aula | O que você faz | Status |
 |---|---|---|---|
@@ -34,7 +34,7 @@ As aulas são publicadas aos poucos, conforme forem gravadas. Cada pasta de aula
 | 1 | [Por dentro da tabela: por que ela ficou lenta](aula-01-por-dentro-da-tabela/) | Entende arquivos Parquet e `_delta_log`, lê o Query Profile e acha a causa da lentidão | ✅ disponível |
 | 2 | [Arrumar e medir](aula-02-arrumar-e-medir/) | Aplica `OPTIMIZE`, Liquid Clustering e `VACUUM` e prova a melhora com números | ✅ disponível |
 | 3 | [Quanto custa e quando quebra](aula-03-quanto-custa-e-quando-quebra/) | Consulta custo e consultas nas system tables, cria um alerta de atraso e escreve um runbook | ✅ disponível |
-| 4 | Projeto final: um pipeline de respeito | Monta o pipeline inteiro num job agendado, com dependências, retentativas, portão de qualidade e alertas, e publica o case no portfólio | ⚪ em breve |
+| 4 | [Projeto final: um pipeline de respeito](aula-04-pipeline-de-respeito/) | Monta o pipeline inteiro num job agendado, com dependências, retentativas, portão de qualidade e alertas, e publica o case no portfólio | ✅ disponível |
 
 ---
 
@@ -191,5 +191,3 @@ O case é montado com a ajuda do Claude Code, do mesmo jeito que o portfólio do
 - **Exercício** com conferência automática ✅/❌ e **gabarito** separado.
 - **Quiz** no [site do quiz](../quiz/), com perguntas no estilo da prova **Data Engineer Associate** (selo 🏅).
 - **Tarefa** para o portfólio.
-
-O conteúdo pode mudar até o lançamento. Lab, slides e diagramas de cada aula entram nesta pasta conforme forem publicados.

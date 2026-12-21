@@ -1,0 +1,64 @@
+{
+  "titulo": "O job jornada_pipeline_diario",
+  "linhas": [
+    [
+      {
+        "id": "ing",
+        "texto": "ingestao\n3 tentativas\n(API ou plano B)",
+        "cor": "azul"
+      },
+      {
+        "id": "tra",
+        "texto": "transformacao\nbronze → silver →\ngold_candidata",
+        "cor": "azul"
+      },
+      {
+        "id": "tes",
+        "texto": "testes\nT01 a T10\ntestes_ok = true/false",
+        "cor": "azul"
+      }
+    ],
+    [
+      {
+        "id": "pub",
+        "texto": "publicar\nINSERT OVERWRITE na gold\n+ diário de cargas",
+        "cor": "verde"
+      },
+      {
+        "id": "por",
+        "texto": "portao (If/else)\ntestes_ok == true?",
+        "cor": "amarelo",
+        "forma": "ellipse"
+      },
+      {
+        "id": "bar",
+        "texto": "barrar\nfalha de propósito\n→ e-mail de falha",
+        "cor": "vermelho"
+      }
+    ]
+  ],
+  "setas": [
+    [
+      "ing",
+      "tra"
+    ],
+    [
+      "tra",
+      "tes"
+    ],
+    [
+      "tes",
+      "por"
+    ],
+    [
+      "por",
+      "pub",
+      "true"
+    ],
+    [
+      "por",
+      "bar",
+      "false"
+    ]
+  ]
+}

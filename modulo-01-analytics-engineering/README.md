@@ -32,7 +32,7 @@ flowchart LR
 
 ## Aulas
 
-As aulas são publicadas aos poucos, conforme forem gravadas. Cada pasta de aula tem o próprio README com o passo a passo, o exercício e a solução.
+Cada pasta de aula tem o próprio README com o passo a passo, o exercício e a solução.
 
 | # | Aula | Duração | O que você faz | Status |
 |---|---|---|---|---|

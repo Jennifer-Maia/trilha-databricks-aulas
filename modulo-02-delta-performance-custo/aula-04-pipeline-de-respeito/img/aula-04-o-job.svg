@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 430" width="900" height="430" font-family="Segoe UI, Helvetica, Arial, sans-serif" role="img" aria-label="O job jornada_pipeline_diario">
+<title>O job jornada_pipeline_diario</title>
+<defs><marker id="ponta" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#343a40"/></marker></defs>
+<rect width="900" height="430" fill="#ffffff"/>
+<text font-size="22" fill="#1e1e1e" font-weight="700" text-anchor="start" dominant-baseline="middle"><tspan x="40" y="50.0">O job jornada_pipeline_diario</tspan></text>
+<line x1="264" y1="150" x2="334" y2="150" stroke="#343a40" stroke-width="2" marker-end="url(#ponta)"/>
+<line x1="564" y1="150" x2="634" y2="150" stroke="#343a40" stroke-width="2" marker-end="url(#ponta)"/>
+<line x1="750" y1="204" x2="450" y2="284" stroke="#343a40" stroke-width="2" marker-end="url(#ponta)"/>
+<line x1="336" y1="340" x2="266" y2="340" stroke="#343a40" stroke-width="2" marker-end="url(#ponta)"/>
+<line x1="564" y1="340" x2="634" y2="340" stroke="#343a40" stroke-width="2" marker-end="url(#ponta)"/>
+<rect x="40" y="100" width="220" height="100" rx="14" fill="#d0ebff" stroke="#1971c2" stroke-width="2"/>
+<text font-size="15" fill="#1e1e1e" font-weight="normal" text-anchor="middle" dominant-baseline="middle"><tspan x="150" y="130.5">ingestao</tspan><tspan x="150" y="150.0">3 tentativas</tspan><tspan x="150" y="169.5">(API ou plano B)</tspan></text>
+<rect x="340" y="100" width="220" height="100" rx="14" fill="#d0ebff" stroke="#1971c2" stroke-width="2"/>
+<text font-size="15" fill="#1e1e1e" font-weight="normal" text-anchor="middle" dominant-baseline="middle"><tspan x="450" y="130.5">transformacao</tspan><tspan x="450" y="150.0">bronze → silver →</tspan><tspan x="450" y="169.5">gold_candidata</tspan></text>
+<rect x="640" y="100" width="220" height="100" rx="14" fill="#d0ebff" stroke="#1971c2" stroke-width="2"/>
+<text font-size="15" fill="#1e1e1e" font-weight="normal" text-anchor="middle" dominant-baseline="middle"><tspan x="750" y="130.5">testes</tspan><tspan x="750" y="150.0">T01 a T10</tspan><tspan x="750" y="169.5">testes_ok = true/false</tspan></text>
+<rect x="40" y="290" width="220" height="100" rx="14" fill="#d3f9d8" stroke="#2f9e44" stroke-width="2"/>
+<text font-size="14" fill="#1e1e1e" font-weight="normal" text-anchor="middle" dominant-baseline="middle"><tspan x="150" y="321.8">publicar</tspan><tspan x="150" y="340.0">INSERT OVERWRITE na gold</tspan><tspan x="150" y="358.2">+ diário de cargas</tspan></text>
+<ellipse cx="450.0" cy="340.0" rx="110.0" ry="50.0" fill="#fff3bf" stroke="#f08c00" stroke-width="2"/>
+<text font-size="15" fill="#1e1e1e" font-weight="normal" text-anchor="middle" dominant-baseline="middle"><tspan x="450" y="330.2">portao (If/else)</tspan><tspan x="450" y="349.8">testes_ok == true?</tspan></text>
+<rect x="640" y="290" width="220" height="100" rx="14" fill="#ffe3e3" stroke="#e03131" stroke-width="2"/>
+<text font-size="15" fill="#1e1e1e" font-weight="normal" text-anchor="middle" dominant-baseline="middle"><tspan x="750" y="320.5">barrar</tspan><tspan x="750" y="340.0">falha de propósito</tspan><tspan x="750" y="359.5">→ e-mail de falha</tspan></text>
+<rect x="280" y="314" width="42" height="23" rx="4" fill="#ffffff"/>
+<text font-size="13" fill="#495057" font-weight="normal" text-anchor="middle" dominant-baseline="middle"><tspan x="301" y="326.0">true</tspan></text>
+<rect x="574" y="314" width="50" height="23" rx="4" fill="#ffffff"/>
+<text font-size="13" fill="#495057" font-weight="normal" text-anchor="middle" dominant-baseline="middle"><tspan x="599" y="326.0">false</tspan></text>
+</svg>

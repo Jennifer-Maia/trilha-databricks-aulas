@@ -19,7 +19,7 @@ O pedido vira um **contrato de dados** (`modulo-01-analytics-engineering/docs/co
 | Módulo | Tema | Certificação que apoia |
 |---|---|---|
 | 01 · Analytics Engineering com Databricks | Do pedido do negócio a uma tabela confiável: contrato, ingestão via API, medalhão, testes e governança por perfil | Data Analyst Associate |
-| 02 · Por que minha tabela ficou lenta e cara? | Delta Lake por dentro, performance, carga incremental, custo e monitoramento | Data Engineer Associate |
+| 02 · Por que minha tabela ficou lenta e cara? | Delta Lake por dentro, performance, custo, monitoramento e um pipeline agendado de ponta a ponta | Data Engineer Associate |
 
 ### Aulas do Módulo 01
 
@@ -27,10 +27,20 @@ O pedido vira um **contrato de dados** (`modulo-01-analytics-engineering/docs/co
 |---|---|---|
 | 1 | O pedido virou regra | Contrato de dados (sem código) |
 | 2 | Ingerindo uma API de verdade | JSON bruto das 4 tabelas no Volume `raw.landing`, com manifesto |
-| 3 | Transformação com regra rastreável | bronze → silver → gold (em breve) |
-| 4 | Testes que provam a regra | testes salvos no schema `qualidade` (em breve) |
-| 5 | Governança que protege de verdade | grants, filtro de linha, máscara (em breve) |
-| 6 | Validar o consumo e publicar | teste por perfil e portfólio (em breve) |
+| 3 | Transformação com regra rastreável | bronze → silver → gold |
+| 4 | Testes que provam a regra | testes salvos no schema `qualidade` |
+| 5 | Governança que protege de verdade | grants, filtro de linha, máscara |
+| 6 | Validar o consumo e publicar | painel, agente Genie e portfólio |
+
+### Aulas do Módulo 02
+
+| # | Aula | Resultado |
+|---|---|---|
+| 0 | Abertura: o painel ficou lento e caro | o cenário e a consulta de referência |
+| 1 | Por dentro da tabela | diagnóstico do "antes": arquivos e bytes lidos |
+| 2 | Arrumar e medir | `OPTIMIZE`, Liquid Clustering e `VACUUM`, com antes × depois |
+| 3 | Quanto custa e quando quebra | custo pelas system tables, alerta de frescor e runbook |
+| 4 | Projeto final: um pipeline de respeito | job `jornada_pipeline_diario` com retentativa, portão de qualidade e aviso, e o case de portfólio |
 
 ## Arquitetura (Módulo 01)
 

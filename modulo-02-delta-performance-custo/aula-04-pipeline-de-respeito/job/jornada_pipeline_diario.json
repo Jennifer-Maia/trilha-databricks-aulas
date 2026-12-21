@@ -1,0 +1,57 @@
+{
+  "name": "jornada_pipeline_diario",
+  "description": "Módulo 02, aula 4: pipeline da loja fictícia (ingestão → transformação → testes → portão → publicar ou barrar)",
+  "parameters": [
+    {"name": "catalogo", "default": "__CATALOGO__"},
+    {"name": "fonte", "default": "api"},
+    {"name": "simular", "default": "nenhum"}
+  ],
+  "schedule": {"quartz_cron_expression": "0 0 6 * * ?", "timezone_id": "America/Sao_Paulo", "pause_status": "UNPAUSED"},
+  "email_notifications": {"on_failure": ["__EMAIL__"]},
+  "max_concurrent_runs": 1,
+  "timeout_seconds": 3600,
+  "tasks": [
+    {
+      "task_key": "ingestao",
+      "notebook_task": {"notebook_path": "__PASTA__/01_ingestao", "source": "WORKSPACE"},
+      "max_retries": 2,
+      "min_retry_interval_millis": 30000,
+      "retry_on_timeout": true,
+      "timeout_seconds": 1800
+    },
+    {
+      "task_key": "transformacao",
+      "depends_on": [{"task_key": "ingestao"}],
+      "notebook_task": {"notebook_path": "__PASTA__/02_transformacao", "source": "WORKSPACE"},
+      "timeout_seconds": 1200
+    },
+    {
+      "task_key": "testes",
+      "depends_on": [{"task_key": "transformacao"}],
+      "notebook_task": {"notebook_path": "__PASTA__/03_testes", "source": "WORKSPACE",
+                        "base_parameters": {"execucao": "{{job.run_id}}"}},
+      "timeout_seconds": 600
+    },
+    {
+      "task_key": "portao",
+      "depends_on": [{"task_key": "testes"}],
+      "condition_task": {"op": "EQUAL_TO", "left": "{{tasks.testes.values.testes_ok}}", "right": "true"}
+    },
+    {
+      "task_key": "publicar",
+      "depends_on": [{"task_key": "portao", "outcome": "true"}],
+      "notebook_task": {"notebook_path": "__PASTA__/04_publicar", "source": "WORKSPACE",
+                        "base_parameters": {"linhas": "{{tasks.ingestao.values.linhas}}"}},
+      "timeout_seconds": 600
+    },
+    {
+      "task_key": "barrar",
+      "depends_on": [{"task_key": "portao", "outcome": "false"}],
+      "notebook_task": {"notebook_path": "__PASTA__/05_barrar", "source": "WORKSPACE",
+                        "base_parameters": {"linhas": "{{tasks.ingestao.values.linhas}}",
+                                            "falhas": "{{tasks.testes.values.testes_que_falharam}}"}},
+      "timeout_seconds": 300,
+      "disable_auto_optimization": true
+    }
+  ]
+}

@@ -145,4 +145,4 @@ Guias conferidos em 23/11/2026. Antes de marcar a prova, confira a versão atual
 
 ## Próxima aula
 
-**Aula 6 · Validar o consumo e publicar** (em breve): entregar a gold num painel e num agente (Genie) com as regras do contrato, e montar o portfólio com o Claude Code.
+**[Aula 6 · Validar o consumo e publicar](../aula-06-validar-e-publicar/)**: entregar a gold num painel e num agente (Genie) com as regras do contrato, e montar o portfólio com o Claude Code.

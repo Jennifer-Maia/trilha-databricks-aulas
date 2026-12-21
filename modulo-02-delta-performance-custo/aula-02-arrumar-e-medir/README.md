@@ -90,7 +90,7 @@ Preencha a tabela de antes × depois com os **seus** números e escreva uma fras
 
 ## Próxima aula
 
-Aula 3 · Quanto custa e quando quebra (em breve).
+[Aula 3 · Quanto custa e quando quebra](../aula-03-quanto-custa-e-quando-quebra/).
 
 ## Fontes
 

@@ -111,7 +111,7 @@ As duas coisas vão para o case do portfólio na aula 4.
 
 ## Próxima aula
 
-Aula 4 · Projeto final: um pipeline de respeito (em breve). O diário `operacao.cargas_pedidos` passa a ser escrito pelo job de verdade, e o alerta desta aula continua vigiando.
+[Aula 4 · Projeto final: um pipeline de respeito](../aula-04-pipeline-de-respeito/). O diário `operacao.cargas_pedidos` passa a ser escrito pelo job de verdade, e o alerta desta aula continua vigiando.
 
 ## Fontes
 
