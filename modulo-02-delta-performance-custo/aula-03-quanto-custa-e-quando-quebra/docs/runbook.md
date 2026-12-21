@@ -34,7 +34,8 @@ ORDER BY period_start_time DESC LIMIT 5;
 
 | O que você viu | Causa provável |
 |---|---|
-| Carga com `FALHA` / job vermelho | erro no código ou na API: abrir a execução do job e ler a última linha do erro |
+| Job vermelho e nenhuma linha nova no diário | erro no código ou na API: abrir a execução do job e ler a última linha do erro |
+| Job vermelho e carga com `FALHA` no diário | um teste reprovou e o portão da aula 4 não deixou publicar: ver qual em `qualidade.resultados_testes`. O painel segue com o último dado bom |
 | Carga com `SUCESSO` e `linhas_novas = 0` | a fonte veio vazia (API sem dado novo, filtro de data errado) |
 | Nenhuma carga recente | o job não rodou: agendamento pausado ou cota da conta estourada |
 | `<outra causa que você encontrar>` | `<...>` |
